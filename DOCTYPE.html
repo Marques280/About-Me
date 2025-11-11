@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Interativo - Letícia Marques</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            transform: translateY(0);
+            transition: var(--transition);
+            animation: fadeInDown 1s ease;
+        }
+        
+        header:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .profile-img-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--secondary);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .profile-img-container:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+            box-shadow: 0 0 25px rgba(231, 76, 60, 0.6);
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .profile-img-container:hover .profile-img {
+            transform: scale(1.1);
+        }
+        
+        .header-text h1 {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: var(--transition);
+        }
+        
+        .header-text:hover h1 {
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--primary);
+            opacity: 0.8;
+            font-weight: 300;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            background: var(--accent);
+        }
+        
+        /* Main Content Styles */
+        main {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 1s ease;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            display: inline-block;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.5s ease;
+        }
+        
+        h2:hover::after {
+            width: 100%;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            text-align: justify;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+        
+        .interactive-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            color: white;
+            box-shadow: var(--shadow);
+            transform: perspective(1000px) rotateX(0);
+            transition: var(--transition);
+        }
+        
+        .interactive-section:hover {
+            transform: perspective(1000px) rotateX(5deg);
+        }
+        
+        .formatting-examples {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+        
+        .formatting-examples:hover {
+            border-left-color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .formatting-examples p {
+            margin-bottom: 10px;
+        }
+        
+        strong {
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            padding: 0 2px;
+        }
+        
+        strong::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        strong:hover::after {
+            width: 100%;
+        }
+        
+        em {
+            color: var(--accent);
+            font-style: italic;
+            transition: var(--transition);
+        }
+        
+        em:hover {
+            text-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+        }
+        
+        u {
+            color: var(--secondary);
+            text-decoration: underline;
+            transition: var(--transition);
+        }
+        
+        u:hover {
+            color: var(--accent);
+            text-decoration: none;
+            background: rgba(52, 152, 219, 0.1);
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        
+        mark {
+            background-color: #ffeaa7;
+            padding: 2px 5px;
+            border-radius: 3px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        mark:hover {
+            background-color: #fdcb6e;
+            transform: scale(1.05);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .highlight:hover::before {
+            left: 100%;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .skill {
+            background: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        
+        .skill:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            background: var(--accent);
+            transform: rotate(30deg);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Dark Theme */
+        body.dark-theme {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            color: var(--light);
+        }
+        
+        body.dark-theme header,
+        body.dark-theme main {
+            background: rgba(44, 62, 80, 0.95);
+            color: var(--light);
+        }
+        
+        body.dark-theme .formatting-examples {
+            background: rgba(52, 73, 94, 0.7);
+        }
+        
+        body.dark-theme .subtitle {
+            color: var(--light);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-section {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            main {
+                padding: 25px;
+            }
+            
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="profile-section">
+                    <div class="profile-img-container">
+<img src="foto-de-perfil.jpeg" alt="Foto de perfil da Letícia" class="profile-img">
+                    </div>
+                    <div class="header-text">
+                        <h1>Letícia Marques</h1>
+                        <p class="subtitle">Apaixonada por animais, música e tecnologia</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pulse" style="text-align: center;">
+                    <p style="font-size: 1rem; margin: 0;">Futura médica veterinária ou desenvolvedora!</p>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <section>
+                <h2>Sobre Mim</h2>
+                
+                <p>
+                    Olá! Meu nome é <strong>Letícia Marques</strong> tenho 17 anos, estou no final no do 3° Ano do Ensino Médio na Instituição Senac e sou <strong>apaixonada por animais, música e tecnologia</strong>. 
+                    Gosto muito de desenvolvimento web e pretendo fazer faculdade de medicina veterinária ou Análise e Desenvolvimento de Sistemas (ADS).
+                </p>
+                
+                <div class="interactive-section">
+                    <p style="color: white; animation-delay: 0.7s;">
+                        Acredito que a <mark>criatividade</mark> é essencial na tecnologia, sempre busco inspiração em diferentes áreas. Cada projeto é uma nova oportunidade para inovar e superar expectativas!
+                    </p>
+                </div>
+                
+                <p style="animation-delay: 0.9s;">
+                   Gosto sempre de estar aprendendo ou fazendos novas coisas, sinto que isso me estimula a ter mais interesse.
+                
+                <div class="highlight" style="animation-delay: 1.1s;">
+                    <h3 style="margin-bottom: 10px;">Meus Interesses</h3>
+                    <div class="skills-container">
+                        <div class="skill">Cuidado Animal</div>
+                        <div class="skill">Música</div>
+                        <div class="skill">Séries</div>
+                        <div class="skill">Desenvolvimento Web</div>
+                        <div class="skill">Tecnologia</div>
+                
+                </div>
+                
+        <footer>
+            <p>&copy; 2025 Letícia Marques. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+        
+        // Interactive Skills
+        const skills = document.querySelectorAll('.skill');
+        
+        skills.forEach(skill => {
+            skill.addEventListener('click', () => {
+                skill.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    skill.style.transform = '';
+                }, 300);
+            });
+        });
+        
+        // Text Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all paragraphs for animation
+        document.querySelectorAll('p, .highlight, .formatting-examples').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+        
+        // Add floating animation to profile image on hover
+        const profileImg = document.querySelector('.profile-img-container');
+        
+        profileImg.addEventListener('mouseenter', () => {
+            profileImg.style.animation = 'pulse 1s infinite';
+        });
+        
+        profileImg.addEventListener('mouseleave', () => {
+            profileImg.style.animation = '';
+        });
+    </script>
+</body>
+</html>
